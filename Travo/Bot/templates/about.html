@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Travo | Our Mission</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+</head>
+<body class="bg-white text-slate-900">
+
+    <nav class="fixed w-full z-50 glass border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='index.html'">
+                <div class="w-10 h-10 travel-gradient rounded-xl flex items-center justify-center text-white shadow-lg">
+                    <i class="fas fa-paper-plane"></i>
+                </div>
+                <span class="text-2xl font-extrabold tracking-tight text-slate-800">Travo</span>
+            </div>
+            <a href="/" class="text-sm font-bold text-sky-600 hover:text-sky-700 transition">Back to Home →</a>
+        </div>
+    </nav>
+
+    <main class="pt-20">
+        <section class="py-20 md:py-32 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-6 text-center">
+                <span class="inline-block px-4 py-1 rounded-full bg-sky-100 text-sky-600 text-xs font-bold uppercase tracking-widest mb-6">Our Story</span>
+                <h1 class="text-5xl md:text-7xl font-black text-slate-900 mb-8 leading-tight">
+                    We believe travel should <br/>be <span class="text-sky-600">effortless.</span>
+                </h1>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+                    Travo was founded in 2024 by a group of explorers and engineers who were tired of spending 40+ hours planning a 3-day trip. We built an AI that thinks like a local and plans like a pro.
+                </p>
+            </div>
+        </section>
+
+        <section class="py-24 max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-16 mb-32">
+                <div class="flex-1">
+                    <h2 class="text-3xl font-bold mb-6">Data-Driven Discovery</h2>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        Our proprietary AI analyzes over 500 million data points—including real-time weather, local events, and historical foot traffic—to ensure you're always at the right place at the perfect time.
+                    </p>
+                    <div class="flex items-center gap-4 text-sky-600 font-bold">
+                        <i class="fas fa-microchip"></i>
+                        <span>Neural-Network Itineraries</span>
+                    </div>
+                </div>
+                <div class="flex-1 relative">
+                    <div class="absolute -inset-4 bg-sky-100 rounded-3xl -rotate-2"></div>
+                    <img src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=800&q=80" alt="Work Culture" class="relative rounded-2xl shadow-xl">
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row-reverse items-center gap-16">
+                <div class="flex-1">
+                    <h2 class="text-3xl font-bold mb-6">Sustainability First</h2>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        Travel shouldn't cost the Earth. Travo prioritizes eco-friendly transport options and highlights community-led tourism initiatives that give back to the local economy.
+                    </p>
+                    <div class="flex items-center gap-4 text-emerald-600 font-bold">
+                        <i class="fas fa-leaf"></i>
+                        <span>Carbon-Neutral Planning</span>
+                    </div>
+                </div>
+                <div class="flex-1 relative">
+                    <div class="absolute -inset-4 bg-emerald-100 rounded-3xl rotate-2"></div>
+                    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" alt="Nature" class="relative rounded-2xl shadow-xl">
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-slate-900 py-24 text-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4">The Travo Core</h2>
+                    <p class="text-slate-400">The principles that guide every line of code we write.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-12">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-6">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Transparency</h3>
+                        <p class="text-slate-400 text-sm">No hidden booking fees. No sponsored bias. Just the best options for your budget.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-6">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Security</h3>
+                        <p class="text-slate-400 text-sm">Your data is encrypted and never sold. We value your privacy as much as your time.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-6">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Empathy</h3>
+                        <p class="text-slate-400 text-sm">We build for people, not profiles. Our AI learns your preferences with human-like care.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white py-12 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 text-center text-slate-500 text-sm">
+            <p>© 2026 Travo AI Campaign. Crafted for the curious.</p>
+        </div>
+    </footer>
+    <script src="{% static 'js/about.js' %}"></script>
+
+</body>
+</html>
