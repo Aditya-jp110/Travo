@@ -23,7 +23,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('',view.home),
     path('login/',view.login),
-    path('reg/',view.register),  
+    path('reg/', func_views.register),
     path('about/',view.about),
     path('chatbot/',view.chatbot), 
     path('func/', include('functions.urls')),   

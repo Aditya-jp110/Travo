@@ -1,34 +1,34 @@
-
-from django.shortcuts import render, redirect
-from django.contrib.auth.models import User
-import mysql.connector as mysql
-from streamlit import json
 from django.contrib import messages
+from django.contrib.auth.hashers import make_password
+from django.db import IntegrityError, transaction
+from django.http import JsonResponse
+from django.shortcuts import redirect, render
 import json
-from django.http import JsonResponse
-from .service import get_gemini_response
-# functions/views.py
-from django.http import JsonResponse
-from .models import infotable # Import your MySQL model
 
-from django.shortcuts import render
+from .forms import RegistrationForm
 from .models import infotable
+from .service import get_gemini_response
+
 
 def register(request):
-    if request.method == "POST":
-        fullname = request.POST.get("fullname")
-        email = request.POST.get("email")
-        mobile = request.POST.get("mobile")
-        password = request.POST.get("password")
+    form = RegistrationForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        profile = form.save(commit=False)
+        profile.password = make_password(form.cleaned_data["password"])
+        try:
+            with transaction.atomic():
+                profile.save()
+        except IntegrityError:
+            if not infotable.objects.filter(email__iexact=profile.email).exists():
+                raise
+            form.add_error("email", "This email is already registered.")
+        else:
+            messages.success(request, "Registration completed.")
+            return redirect("register")
+    status = 400 if request.method == "POST" else 200
+    return render(request, "register.html", {"form": form}, status=status)
 
-        infotable.objects.create(
-            fullname=fullname,
-            email=email,
-            mobile=mobile,
-            password=password
-        )
 
-    return render(request, "register.html")
 def about(request):
     return render(request, 'about.html')
 def chatbot(request):

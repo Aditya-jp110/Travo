@@ -25,7 +25,20 @@
     </div>
 
     <!-- FIXED FORM -->
-    <form action="/register/" method="POST" id="registerForm" class="space-y-5" novalidate>
+    {% if messages %}
+        <div role="status" class="mb-4 text-emerald-700">
+            {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+        </div>
+    {% endif %}
+    {% if form.errors %}
+        <div role="alert" class="mb-4 text-red-700">
+            {% for field in form %}
+                {% for error in field.errors %}<p>{{ field.label }}: {{ error }}</p>{% endfor %}
+            {% endfor %}
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+    <form action="{% url 'register' %}" method="POST" id="registerForm" class="space-y-5">
         {% csrf_token %}
 
         <!-- FULL NAME -->
@@ -38,7 +51,7 @@
                 </span>
 
                 <input type="text"
-                       name="fullname"
+                       name="fullname" value="{{ form.fullname.value|default_if_none:'' }}"
                        id="fullname"
                        placeholder="John Doe"
                        style="background-color:white"
@@ -62,7 +75,7 @@
                     </span>
 
                     <input type="email"
-                           name="email"
+                           name="email" value="{{ form.email.value|default_if_none:'' }}"
                            id="email"
                            placeholder="john@example.com"
                            style="background-color:white"
@@ -83,7 +96,7 @@
                     </span>
 
                     <input type="tel"
-                           name="mobile"
+                           name="mobile" value="{{ form.mobile.value|default_if_none:'' }}"
                            id="mobile"
                            placeholder="1234567890"
                            style="background-color:white"
@@ -137,7 +150,6 @@
 
 </div>
 
-<script src="{% static 'js/register.js' %}"></script>
 
 </body>
 </html>
